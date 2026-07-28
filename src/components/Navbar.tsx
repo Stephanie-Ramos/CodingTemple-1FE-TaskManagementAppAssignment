@@ -19,14 +19,17 @@ function Navbar() {
         {/* Navigation Links */}
         <BootstrapNavbar.Collapse>
           <Nav className="me-auto">
+            {isAuthenticated && (
+              <>
+                <Nav.Link as={Link} to="/">
+                  Dashboard
+                </Nav.Link>
 
-            <Nav.Link as={Link} to="/">
-              Dashboard
-            </Nav.Link>
-
-            <Nav.Link as={Link} to="/create">
-              Create Task
-            </Nav.Link>
+                <Nav.Link as={Link} to="/create">
+                  Create Task
+                </Nav.Link>
+              </>
+            )}
           </Nav>
 
           <Nav>

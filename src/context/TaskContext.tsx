@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import type { Task } from "../interfaces/Task";
 import { initialTasks } from "../data/tasks";
 
@@ -20,13 +20,13 @@ export function TaskProvider({ children }: TaskProviderProps) {
     const [tasks, setTasks] = useState<Task[]>(initialTasks);
 
     const addTask = (task: Task) => {
-        setTasks((prevTasks) => [...preTasks, task]);
+        setTasks((previousTasks) => [...previousTasks, task]);
     };
 
     const updateTask = (updatedTask: Task) => {
         setTasks((prevTasks) =>
             prevTasks.map((tasks) =>
-            tasks.id === updatedTask.id ? updatedTask : task
+            tasks.id === updatedTask.id ? updatedTask : tasks
             )
         );
     };
