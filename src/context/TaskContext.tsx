@@ -16,6 +16,7 @@ interface TaskProvider Props {
 }
 
 export function TaskProvider({ children }: TaskProviderProps) {
+    
     const [tasks, setTasks] = useState<Task[]>(initialTasks);
 
     const addTask = (task: Task) => {

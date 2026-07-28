@@ -10,6 +10,24 @@ interface TaskCardProps {
 function TaskCard({ task }: TaskCardProps) {
   const { deleteTask } = useTasks();
 
+  const handleDelete = (): void => {
+
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this task?"
+    );
+
+    if (confirmDelete) {
+      try {
+        deleteTask(task.id);
+
+      } catch (error) {
+        console.error(
+          "Unable to delete task:", error
+        );
+      }
+    }
+  };
+
   return (
     <Card className="shadow-sm h-100">
       <Card.Body>
@@ -22,18 +40,21 @@ function TaskCard({ task }: TaskCardProps) {
           {task.completed ? "✅ Completed" : "❌ Incomplete"}
         </Card.Text>
 
-        <div className="d-flex justify-content-between mt-3">
+        <div className="d-flex gap2">
+          {/* View Task */}
           <Link to={`/task/${task.id}`}>
             <Button variant="primary">View</Button>
           </Link>
 
+          {/* Edit Task */}
           <Link to={`/edit/${task.id}`}>
             <Button variant="warning">Edit</Button>
           </Link>
 
+          {/* Delete Task */}
           <Button
             variant="danger"
-            onClick={() => deleteTask(task.id)}
+            onClick={handleDelete}
           >
             Delete
           </Button>
