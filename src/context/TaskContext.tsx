@@ -1,9 +1,60 @@
-import { useState } from "react";
+import { createContext, useContext, useState, ReactNode } from "react";
+import { Task } from "../interfaces/Task";
+import { initialTasks } from "../data/tasks";
 
-const [tasks, setTasks] = useState<Task[]>(initialTasks);
+interface TaskContextType {
+    tasks: Task[];
+    addTask : (task: Task) => void;
+    updateTask: (updatedTask: Task) => void;
+    deleteTask: (id: number) => void;
+}
 
-// The context will store: 
-// all tasks
-// add task
-// delete task
-// update task
+const TaskContext = createContext<TaskContextType | undefined>(undefined);
+
+interface TaskProvider Props {
+    children: ReactNode;
+}
+
+export function TaskProvider({ children }: TaskProviderProps) {
+    const [tasks, setTasks] = useState<Task[]>(initialTasks);
+
+    const addTask = (task: Task) => {
+        setTasks((prevTasks) => [...preTasks, task]);
+    };
+
+    const updateTask = (updatedTask: Task) => {
+        setTasks((prevTasks) =>
+            prevTasks.map((tasks) =>
+            tasks.id === updatedTask.id ? updatedTask : task
+            )
+        );
+    };
+
+    const deleteTask = (id: number) => {
+        setTasks((prevTasks) =>
+            prevTasks.filter((task) => task.id !== id)
+        );
+    };
+
+    return (
+        <TaskContext.Provider
+            value={{
+                tasks,
+                addTask,
+                updateTask,
+                deleteTask,
+            }}
+        >
+            {children}
+        </TaskContext.Provider>
+    );
+}
+
+export function useTasks() {
+    const context = useContext(TaskContext);
+
+    if(!context) {
+        throw new Error("useTasks must be used inside TaskProvider");
+    }
+    return context;
+}
