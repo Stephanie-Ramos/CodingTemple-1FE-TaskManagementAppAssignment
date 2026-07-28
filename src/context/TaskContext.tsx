@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, ReactNode } from "react";
-import { Task } from "../interfaces/Task";
+import type { Task } from "../interfaces/Task";
 import { initialTasks } from "../data/tasks";
 
 interface TaskContextType {
