@@ -1,4 +1,4 @@
-import { Container, Row, Col } from "react-bootstrap";
+import { Container, Row, Col, Alert } from "react-bootstrap";
 import { useTasks } from "../context/TaskContext";
 import TaskCard from "../components/TaskCard";
 
@@ -10,7 +10,9 @@ function Dashboard() {
       <h1 className="mb-4">Task Dashboard</h1>
 
       {tasks.length === 0 ? (
-        <p>No tasks available. Create your first task!</p>
+        <Alert variant="info">
+          No task have been created yet.
+        </Alert>
       ) : (
         <Row>
           {tasks.map((task) => (

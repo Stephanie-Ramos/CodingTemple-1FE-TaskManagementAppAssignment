@@ -1,11 +1,11 @@
-// src/pages/EditTask.tsx
-
 import { useEffect, useState } from "react";
 import { Container, Form, Button, Alert } from "react-bootstrap";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { useTasks } from "../context/TaskContext";
 import type { Task } from "../interfaces/Task";
+
+import { validateTask } from "../utils/validation";
 
 
 function EditTask() {
@@ -30,7 +30,7 @@ function EditTask() {
 
 
   // Error state
-  const [error, setError] = useState<string>("");
+  const [error, setError] = useState<string[]>([]);
 
 
 
@@ -45,54 +45,33 @@ function EditTask() {
 
   }, [existingTask]);
 
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
 
+  const result = validateTask(title, description);
 
-  const handleSubmit = (
-    event: React.FormEvent<HTMLFormElement>
-  ) => {
+  if (!result.isValid) {
+    setError(result.errors);
+    return;
+  }
 
-    event.preventDefault();
+  if (!existingTask) {
+    setError(["Task not found."]);
+    return;
+  }
 
+  setError([]);
 
-    // Validation
-    if (!title.trim() || !description.trim()) {
-      setError("Title and description are required.");
-      return;
-    }
-
-
-    if (!existingTask) {
-      setError("Task not found.");
-      return;
-    }
-
-
-
-    const updatedTask: Task = {
-
-      id: existingTask.id,
-
-      title,
-
-      description,
-
-      completed,
-
-    };
-
-
-
-    // Update task in Context
-    updateTask(updatedTask);
-
-
-
-    // Return to dashboard
-    navigate("/");
-
+  const updatedTask: Task = {
+    id: existingTask.id,
+    title,
+    description,
+    completed,
   };
 
-
+  updateTask(updatedTask);
+  navigate("/");
+};
 
   // If task does not exist
   if (!existingTask) {
@@ -121,127 +100,68 @@ function EditTask() {
 
 
   return (
-
     <Container className="mt-4">
-
       <h1>Edit Task</h1>
-
-
-
-      {error && (
-
+      {error.length > 0 && (
         <Alert variant="danger">
-
-          {error}
-
+          <ul className="mb-0">
+            {error.map((message, index) => (
+              <li key={index}>{message}</li>
+            ))}
+          </ul>
         </Alert>
-
       )}
 
-
-
       <Form onSubmit={handleSubmit}>
-
-
         {/* Title */}
-
         <Form.Group className="mb-3">
-
-          <Form.Label>
-            Task Title
-          </Form.Label>
-
+          <Form.Label>Task Title</Form.Label>
 
           <Form.Control
-
             type="text"
-
+            maxLength={100}
             value={title}
-
             onChange={(event) =>
-              setTitle(event.target.value)
-            }
-
+              setTitle(event.target.value)}
           />
-
         </Form.Group>
-
-
-
 
         {/* Description */}
-
         <Form.Group className="mb-3">
-
-
-          <Form.Label>
-            Description
-          </Form.Label>
-
+          <Form.Label>Description</Form.Label>
 
           <Form.Control
-
             as="textarea"
-
             rows={3}
-
+            maxLength={500}
             value={description}
-
             onChange={(event) =>
-              setDescription(event.target.value)
-            }
-
+              setDescription(event.target.value)}
           />
-
-
         </Form.Group>
-
-
-
-
 
         {/* Completed */}
-
         <Form.Group className="mb-3">
-
-
           <Form.Check
-
             type="checkbox"
-
             label="Task Completed"
-
             checked={completed}
-
             onChange={(event) =>
-              setCompleted(event.target.checked)
-            }
-
+              setCompleted(event.target.checked)}
           />
-
-
         </Form.Group>
-
-
 
 
         <Button
           type="submit"
           variant="success"
+          disabled={!title.trim() || !description.trim()}
         >
           Save Changes
         </Button>
-
-
-
       </Form>
-
-
     </Container>
-
   );
-
 }
-
 
 export default EditTask;

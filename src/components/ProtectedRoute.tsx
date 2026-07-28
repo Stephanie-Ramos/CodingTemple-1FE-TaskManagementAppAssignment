@@ -1,6 +1,6 @@
 import { Navigate } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
-
+import { Container, Spinner } from "react-bootstrap";
 import type { ReactNode } from "react";
 
 
@@ -21,7 +21,12 @@ function ProtectedRoute({
 
   // Wait for Auth0 to finish checking login status
   if (isLoading) {
-    return <h2>Loading...</h2>;
+    return (
+      <Container className="text-center mt-5">
+        <Spinner animation="border" />
+        <p className="mt-3">Loading...</p>
+      </Container>
+    );
   }
 
 

@@ -10,6 +10,7 @@ import TaskDetails from "./pages/TaskDetails";
 import CreateTask from "./pages/CreateTask";
 import EditTask from "./pages/EditTask";
 import Login from "./pages/Login";
+import NotFound from "./pages/NotFound";
 
 
 function App() {
@@ -60,6 +61,8 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
