@@ -11,7 +11,7 @@ interface TaskContextType {
 
 const TaskContext = createContext<TaskContextType | undefined>(undefined);
 
-interface TaskProvider Props {
+interface TaskProviderProps {
     children: ReactNode;
 }
 

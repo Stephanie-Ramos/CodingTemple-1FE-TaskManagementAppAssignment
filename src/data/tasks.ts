@@ -1,4 +1,4 @@
-import type { Task } from "../interfaces/Task.ts";
+import type { Task } from "../interfaces/Task";
 
 export const initialTasks: Task [] = [
     {
