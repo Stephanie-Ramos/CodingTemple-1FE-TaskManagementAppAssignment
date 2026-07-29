@@ -9,8 +9,8 @@ import Dashboard from "./pages/Dashboard";
 import TaskDetails from "./pages/TaskDetails";
 import CreateTask from "./pages/CreateTask";
 import EditTask from "./pages/EditTask";
-import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import Login from "./pages/Login";
 
 
 function App() {
@@ -18,13 +18,9 @@ function App() {
     <BrowserRouter>
       <Navbar />
       <Routes>
-
-        {/* Public Route */}
-        <Route
-          path="/login"
-          element={<Login />}
-        />
-
+        
+        <Route path="/login" element={<Login />} />
+        
         {/* Protected Routes */}
         <Route
           path="/"

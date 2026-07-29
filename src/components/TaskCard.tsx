@@ -1,7 +1,7 @@
 import { Card, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import type { Task } from "../interfaces/Task";
-import { useTasks } from "../context/TaskContext";
+import { useTasks } from "../context/useTasks";
 
 interface TaskCardProps {
   task: Task;

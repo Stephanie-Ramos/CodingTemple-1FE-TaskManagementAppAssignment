@@ -3,7 +3,7 @@ import { Container, Form, Button, Alert } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 
 import { validateTask } from "../utils/validation";
-import { useTasks } from "../context/TaskContext";
+import { useTasks } from "../context/useTasks";
 import type { Task } from "../interfaces/Task";
 
 function CreateTask() {
@@ -47,8 +47,8 @@ function CreateTask() {
 
 
   return (
-    <Container className="mt-4">
-      <h1>Create New Task</h1>
+    <Container className="mt-4 text dark">
+      <h1 className="text-dark">Create New Task</h1>
 
       {errors.length > 0 && (
         <Alert variant="danger">

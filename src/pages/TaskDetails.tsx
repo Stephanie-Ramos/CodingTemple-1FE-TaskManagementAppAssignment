@@ -1,6 +1,6 @@
 import { Container, Card, Button } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
-import { useTasks } from "../context/TaskContext";
+import { useTasks } from "../context/useTasks";
 
 function TaskDetails() {
   // Get the id from the URL

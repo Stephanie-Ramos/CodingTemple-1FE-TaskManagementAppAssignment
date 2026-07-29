@@ -1,24 +1,24 @@
 import { Container, Nav, Navbar as BootstrapNavbar, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
-
+import "bootstrap/dist/css/bootstrap.min.css";
 
 function Navbar() {
   const { loginWithRedirect, logout, user, isAuthenticated } = useAuth0();
 
   return (
-    <BootstrapNavbar bg="dark" variant="dark" expand="lg">
+    <BootstrapNavbar bg="dark" variant="dark" expand="lg" className="shadow-sm">
       <Container>
 
         {/* Brand */}
-        <BootstrapNavbar.Brand as={Link} to="/">Task Manager</BootstrapNavbar.Brand>
+        <BootstrapNavbar.Brand as={Link} to="/" className="fw-bold">Task Manager</BootstrapNavbar.Brand>
 
         {/* Mobile Toggle */}
-        <BootstrapNavbar.Toggle />
+        <BootstrapNavbar.Toggle aria-controls="main-navbar"/>
 
         {/* Navigation Links */}
-        <BootstrapNavbar.Collapse>
-          <Nav className="me-auto">
+        <BootstrapNavbar.Collapse id="main-navbar">
+          <Nav className="me-auto align-items-center gap-2">
             {isAuthenticated && (
               <>
                 <Nav.Link as={Link} to="/">
@@ -35,7 +35,7 @@ function Navbar() {
           <Nav>
             {!isAuthenticated ? (
               <Button
-                variant="success"
+                variant="primary"
                 onClick={() => loginWithRedirect()}
               >
                 Login

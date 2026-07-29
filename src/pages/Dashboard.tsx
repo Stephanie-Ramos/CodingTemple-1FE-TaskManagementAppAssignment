@@ -1,5 +1,5 @@
 import { Container, Row, Col, Alert } from "react-bootstrap";
-import { useTasks } from "../context/TaskContext";
+import { useTasks } from "../context/useTasks";
 import TaskCard from "../components/TaskCard";
 
 function Dashboard() {
@@ -7,7 +7,7 @@ function Dashboard() {
 
   return (
     <Container className="mt-4">
-      <h1 className="mb-4">Task Dashboard</h1>
+      <h1 className="mb-4 text-dark">Task Dashboard</h1>
 
       {tasks.length === 0 ? (
         <Alert variant="info">
